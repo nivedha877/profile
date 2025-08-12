@@ -1,0 +1,166 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nivedha S — Portfolio</title>
+  <meta name="description" content="Portfolio of Nivedha S — B.Sc Computer Science student, web developer and C++ programmer." />
+  <style>
+    :root{
+      --accent:#6c63ff;
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; background:linear-gradient(180deg,#071023 0%, #071727 100%); color:#e6eef6; -webkit-font-smoothing:antialiased}
+    .container{max-width:980px; margin:36px auto; padding:28px}
+
+    header{display:flex; gap:20px; align-items:center}
+    .avatar{width:110px; height:110px; border-radius:18px; background:linear-gradient(135deg,var(--accent),#4fd1c5); display:flex;align-items:center;justify-content:center;font-weight:700;font-size:36px;color:#071727; box-shadow:0 6px 20px rgba(108,99,255,0.18)}
+    h1{margin:0 0 6px 0; font-size:28px}
+    p.lead{margin:0; color:var(--muted)}
+
+    .grid{display:grid; grid-template-columns:1fr 340px; gap:24px; margin-top:22px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr;}.container{padding:18px}}
+
+    .card{background:var(--card); border-radius:var(--radius); padding:18px; box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    .card h3{margin:0 0 10px 0}
+
+    .skills{display:flex; gap:10px; flex-wrap:wrap}
+    .chip{background:var(--glass); color:var(--muted); padding:8px 12px; border-radius:999px; font-size:13px}
+
+    .projects{display:grid; gap:12px}
+    .project{display:flex; gap:12px; align-items:flex-start; background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:12px; border-radius:12px}
+    .project .p-left{width:10px; height:10px; margin-top:6px; border-radius:3px; background:var(--accent)}
+    .project h4{margin:0 0 6px 0; font-size:16px}
+    .muted{color:var(--muted); font-size:14px}
+
+    .btn{display:inline-block; background:var(--accent); color:#071727; padding:10px 14px; border-radius:999px; font-weight:600; text-decoration:none}
+
+    aside .card + .card{margin-top:16px}
+
+    footer{margin-top:28px; text-align:center; color:var(--muted); font-size:13px}
+
+    /* contact form */
+    form{display:grid; gap:10px}
+    input, textarea{background:transparent; border:1px solid rgba(255,255,255,0.06); color:inherit; padding:10px; border-radius:10px}
+    textarea{min-height:90px}
+
+    /* small helper */
+    .meta{display:flex; gap:10px; align-items:center; color:var(--muted); font-size:13px}
+    .tag{background:rgba(255,255,255,0.02); padding:6px 8px; border-radius:8px}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="avatar">NS</div>
+      <div>
+        <h1>Nivedha S</h1>
+        <p class="lead">B.Sc Computer Science — 2nd Year • Nachiappa Swamigal Arts & Science College</p>
+        <div style="margin-top:10px" class="meta">
+          <span class="tag">C, C++</span>
+          <span class="tag">HTML • CSS • JavaScript</span>
+          <span class="tag">React (learning)</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section>
+        <div class="card">
+          <h3>About Me</h3>
+          <p class="muted">I’m a Computer Science student who loves building  web apps. I started with C/C++ and built several console games, and I’ve moved into web development using HTML, CSS, JavaScript and React. I also have experience creating websites on Wix (no-code) and designing a college website for Physical Education college projects.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>Projects</h3>
+          <div class="projects">
+            <div class="project">
+              <div class="p-left"></div>
+              <div>
+                <h4>Connect Four (C++)</h4>
+                <p class="muted">A console based two-player Connect Four game implemented in C++ with win-detection logic and a simple UI in terminal.</p>
+              </div>
+            </div>
+
+            <div class="project">
+              <div class="p-left"></div>
+              <div>
+                <h4>Tic-Tac-Toe / OX Game (C++)</h4>
+                <p class="muted">Classic 3x3 Tic-Tac-Toe implemented in C++ with player vs player flow.</p>
+              </div>
+            </div>
+
+            <div class="project">
+              <div class="p-left"></div>
+              <div>
+                <h4>Guess the Number (C++ & React)</h4>
+                <p class="muted">Simple number guessing game originally in C++, later re-built as a browser game using React.</p>
+              </div>
+            </div>
+
+            <div class="project">
+              <div class="p-left"></div>
+              <div>
+                <h4>Quiz Game (React - in progress)</h4>
+                <p class="muted">Interactive quiz application using React — currently under development during internship work.</p>
+              </div>
+            </div>
+
+            <div class="project">
+              <div class="p-left"></div>
+              <div>
+                <h4>Wix Website (No-code)</h4>
+                <p class="muted">Built a full website using Wix, focusing on layout, accessibility, and responsive design without coding.</p>
+              </div>
+            </div>
+
+            <div class="project">
+              <div class="p-left"></div>
+              <div>
+                <h4>Physical Education College Website</h4>
+                <p class="muted">Designed and implemented a college website for the Physical Education department with clear navigation and content structure.</p>
+                <a href="//arjavatech.github.io/physicaleduweb/">web site</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>Education</h3>
+          <p class="muted"><strong>B.Sc Computer Science</strong> — 2nd Year<br/>Nachaiappa Swamigal Arts and Science College</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>Internship</h3>
+          <p class="muted"><strong>ARJAVA</strong> — Internship (Web dev & project building). Currently gaining hands-on experience building React apps and site layouts.</p>
+        </div>
+
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>Skills</h3>
+          <div class="skills" style="margin-top:10px">
+            <div class="chip">C</div>
+            <div class="chip">C++</div>
+            <div class="chip">HTML</div>
+            <div class="chip">CSS</div>
+            <div class="chip">JavaScript</div>
+            <div class="chip">React (learning)</div>
+            <div class="chip">Wix (no-code)</div>
+           
+          </div>
+        </div>
+      </aside>
+    </main> 
+</body>
+</html>
