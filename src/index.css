@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  line-height: 1.65;
+  background-color: #171923;
+  color: #E9E2D8;
+  overflow-x: hidden;
+}
+
+.watercolor-canvas {
+  background-color: #171923;
+  background-image:
+    radial-gradient(circle at 16% 18%, rgba(141, 185, 216, 0.12) 0%, transparent 44%),
+    radial-gradient(circle at 84% 26%, rgba(169, 154, 232, 0.14) 0%, transparent 46%),
+    radial-gradient(circle at 52% 80%, rgba(232, 168, 200, 0.08) 0%, transparent 48%);
+}
+
+.watercolor-card {
+  background: linear-gradient(145deg, rgba(48, 57, 76, 0.72), rgba(23, 25, 35, 0.90));
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(141, 185, 216, 0.18);
+  box-shadow: 0 22px 48px -14px rgba(7, 9, 16, 0.72);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.watercolor-card:hover {
+  border-color: rgba(169, 154, 232, 0.44);
+  box-shadow: 0 26px 58px -12px rgba(169, 154, 232, 0.22);
+}
+
+.glass-nav {
+  background: rgba(23, 25, 35, 0.78);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(141, 185, 216, 0.16);
+}
+
+.text-ghibli-gradient {
+  background: linear-gradient(135deg, #E9E2D8 0%, #8DB9D8 48%, #A99AE8 82%, #E8A8C8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #171923;
+}
+::-webkit-scrollbar-thumb {
+  background: #30394C;
+  border-radius: 9999px;
+  border: 2px solid #171923;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8DB9D8;
+}
