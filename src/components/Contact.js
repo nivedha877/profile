@@ -1,7 +1,22 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import ResumeModal from './ResumeModal';
+import { downloadResumePdf } from '../utils/generateResumePdf';
 
 const Contact = () => {
+  const [resumeOpen, setResumeOpen] = useState(false);
+
+  useEffect(() => {
+    const checkResumeHash = () => {
+      const params = new URLSearchParams(window.location.search);
+      if (window.location.hash === '#resume' || params.get('resume') === '1') {
+        setResumeOpen(true);
+      }
+    };
+    checkResumeHash();
+    window.addEventListener('hashchange', checkResumeHash);
+    return () => window.removeEventListener('hashchange', checkResumeHash);
+  }, []);
   const channels = [
     {
       label: 'Email',
@@ -120,13 +135,33 @@ const Contact = () => {
             ))}
           </div>
 
-          <a
-            href="mailto:nivedha.dev@gmail.com?subject=Portfolio%20Inquiry"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-cream text-midnight font-bold text-base hover:bg-white transition-colors shadow-lg"
-          >
-            Send a Message
-          </a>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="mailto:nivedha.dev@gmail.com?subject=Portfolio%20Inquiry"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-cream text-midnight font-bold text-sm sm:text-base hover:bg-white transition-colors shadow-lg"
+            >
+              Send a Message
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setResumeOpen(true)}
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-twilight/85 border border-sky/40 text-cream font-semibold text-sm sm:text-base hover:border-lavender hover:bg-twilight transition-colors"
+            >
+              View Resume
+            </button>
+
+            <button
+              type="button"
+              onClick={downloadResumePdf}
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-lavender text-midnight font-bold text-sm sm:text-base hover:bg-cream transition-colors shadow-lg"
+            >
+              Download Resume
+            </button>
+          </div>
         </motion.div>
+
+        <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
 
         <footer className="mt-12 pt-6 border-t border-sky/15 text-center text-cream/60 text-sm">
           <p>&copy; {new Date().getFullYear()} Nivedha S · Frontend Developer</p>
