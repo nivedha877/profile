@@ -161,7 +161,7 @@ const Hero = () => {
         className="absolute inset-0 z-0 pointer-events-none will-change-transform"
       >
         <img
-          src="/images/portfolio-hero.png"
+          src={`${process.env.PUBLIC_URL}/images/portfolio-hero.png`}
           alt=""
           aria-hidden="true"
           className="w-full h-full object-cover object-[28%_18%] md:object-left select-none brightness-95"
@@ -212,7 +212,7 @@ const Hero = () => {
 
         {/* Open-eyes portrait layer */}
         <img
-          src="/images/portfolio-hero.png"
+          src={`${process.env.PUBLIC_URL}/images/portfolio-hero.png`}
           alt="Nivedha — Ghibli-inspired 2.5D portrait"
           className="w-full h-full object-cover object-[28%_18%] md:object-left select-none"
           style={{
@@ -225,7 +225,7 @@ const Hero = () => {
 
         {/* Closed-eyelid blink layer */}
         <motion.img
-          src="/images/portfolio-hero-blink.png"
+          src={`${process.env.PUBLIC_URL}/images/portfolio-hero-blink.png`}
           alt=""
           aria-hidden="true"
           initial={false}

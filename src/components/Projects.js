@@ -208,8 +208,11 @@ const Projects = () => {
       scene.add(mesh);
 
       if (project.image) {
+        const imgSrc = project.image.startsWith('/')
+          ? `${process.env.PUBLIC_URL}${project.image}`
+          : project.image;
         texLoader.load(
-          project.image,
+          imgSrc,
           (loadedTex) => {
             loadedTex.colorSpace = THREE.NoColorSpace;
             loadedTex.minFilter = THREE.LinearFilter;
@@ -572,7 +575,11 @@ const Projects = () => {
               {detailProject.image && (
                 <div className="w-full aspect-[16/9] bg-midnight border-b border-sky/15 overflow-hidden">
                   <img
-                    src={detailProject.image}
+                    src={
+                      detailProject.image.startsWith('/')
+                        ? `${process.env.PUBLIC_URL}${detailProject.image}`
+                        : detailProject.image
+                    }
                     alt={`${detailProject.title} screenshot`}
                     className="w-full h-full object-cover"
                   />
